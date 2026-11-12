@@ -7,6 +7,30 @@
 - Strong window snapping can centre nearby smaller windows; Normal retains the original full-screen snap.
 - Overview clicks centre and enter windows by default; double-click enters at the clicked position. Settings can reverse these actions.
 
+## 0.2.4
+
+- Clicking the Dock icon of the app already in front (after clicking into one of its windows at a zoom, or with Focus follows the pointer) takes the camera to its window.
+- A window its app closes but keeps alive behind the scenes (Music's and Calendar's main windows, some Settings windows) leaves the canvas and ⌘Tab like any closed window, instead of staying behind as an empty frame.
+- When macOS doesn't put Sunlight in the Accessibility or Screen Recording list by itself, Allow Accessibility… and Allow Screen Recording… show a card beside System Settings with Sunlight's icon to drag into the list, and a hand that shows where to drop it.
+- After Sunlight reloads the Dock add-on by itself at launch, the menu bar icon and menu no longer say setup is unfinished (#10).
+- Settings > Canvas has a Zoom level switch: turn it off to hide the zoom percentage in the top-left corner.
+- Stability: Sunlight keeps a log you can read at ~/Library/Logs/Sunlight/Sunlight.log, notes any moment it stops responding, and keeps its and the Dock's crash reports; Diagnose sums them up, still without window titles. If Sunlight crashes or is force quit, takeover's changes and Stage Manager are put back straight away, as a quit would, and after two crashes in a row soon after opening it starts the next time in safe mode (no takeover, no live windows) for that launch. Nothing leaves your Mac.
+- A window title with a % in it can no longer crash Sunlight.
+
+## 0.2.3
+
+- Clicking an app in the Dock, or switching to it with ⌘Tab or Spotlight, always takes the camera to its window. Apps slow to answer (Electron apps, or focus on a panel) no longer leave the camera where it was or bring the canvas straight back, and an app with a window on the canvas and another minimized goes into the one on the canvas.
+- A minimized window put back from the Dock to a place out of view is shown: the canvas moves over to it.
+- ⌘Tab (or the Mission Control key, a four-finger pan, Show Desktop) right after going into a window brings the canvas back as it should, instead of being covered by the window you just left.
+- A Dock click right after closing a window from the canvas, or right after hovering over the same app, is no longer ignored.
+
+## 0.2.2
+
+- Tell Sunlight shows what it's doing with its own pointer: a yellow pointer with a Sunlight tag glides to each control before pressing it, outlines it and ripples on the press, shows text as it's typed, scans a window as it reads it and outlines the window it's working in, and the screen edges glow while a request runs. It follows the window as it moves, the canvas pans and you zoom, and waits at the screen edge pointing at a window out of view. Your own pointer and keyboard are never touched, and esc still stops it mid-move. Settings > Experimental > Tell Sunlight > Show what it's doing (on by default).
+- Settings > Canvas has a Window names switch: turn it off and no window shows its name above it on the canvas, at any zoom.
+- The four-finger tap opens See All on the display under the pointer, even when you're in a window on another display (#6).
+- With Use windows at any zoom, menus and popups such as Chrome's omnibar list hang from their window instead of standing alone on the canvas up and to the left of it (#11).
+
 ## 0.2.1
 
 - Live windows start on macOS 15 again: the Dock add-on is now installed with the Dock's own arm64e ABI, which newer Xcode versions build differently, and an add-on that no longer matches (after a macOS update, say) is reinstalled when it loads. Found by Alvaro Almeida (#2).
