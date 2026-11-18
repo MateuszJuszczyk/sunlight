@@ -1,3 +1,4 @@
+import AppKit
 import XCTest
 @testable import Canvas
 
@@ -79,5 +80,14 @@ final class SettingsTests: XCTestCase {
             XCTAssertEqual(Settings.windowSnapStrength, .strong)
             XCTAssertEqual(Settings.cameraPanSensitivity, .high)
         }
+    }
+
+    /// The Settings window's pictures run only while some of it can be seen: hidden with the app, closed
+    /// or wholly covered, they hold (`SettingsWindowController.isOnScreen`).
+    func testSettingsIsOnScreenOnlyWhenOrderedInAndNotHidden() {
+        XCTAssertTrue(SettingsWindowController.isOnScreen(visible: true, occlusion: [.visible]))
+        XCTAssertFalse(SettingsWindowController.isOnScreen(visible: true, occlusion: []))
+        XCTAssertFalse(SettingsWindowController.isOnScreen(visible: false, occlusion: [.visible]))
+        XCTAssertFalse(SettingsWindowController.isOnScreen(visible: false, occlusion: []))
     }
 }
