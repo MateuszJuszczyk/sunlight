@@ -4,19 +4,19 @@ import Foundation
 /// A global hotkey via Carbon's RegisterEventHotKey. Works without Accessibility permission
 /// and fires even while another app is frontmost — that's what makes "come back to the canvas" possible.
 final class Hotkey {
-    private static var registry: [UInt32: Hotkey] = [:]
+    /// Callbacks, not the hotkeys themselves: holding the objects here would keep them from ever being
+    /// released, so never unregistered, and registering the same keys again would fail (-9878).
+    private static var callbacks: [UInt32: @MainActor () -> Void] = [:]
     private static var nextID: UInt32 = 1
     private static var handlerInstalled = false
 
     private let id: UInt32
-    private let callback: @MainActor () -> Void
     private var ref: EventHotKeyRef?
 
     init(keyCode: UInt32, modifiers: UInt32, callback: @escaping @MainActor () -> Void) {
-        self.callback = callback
         id = Hotkey.nextID
         Hotkey.nextID += 1
-        Hotkey.registry[id] = self
+        Hotkey.callbacks[id] = callback
         Hotkey.installHandlerIfNeeded()
 
         let hotKeyID = EventHotKeyID(signature: OSType(0x4341_4E56) /* 'CANV' */, id: id)
@@ -26,7 +26,7 @@ final class Hotkey {
 
     deinit {
         if let ref { UnregisterEventHotKey(ref) }
-        Hotkey.registry[id] = nil
+        Hotkey.callbacks[id] = nil
     }
 
     private static func installHandlerIfNeeded() {
@@ -42,8 +42,7 @@ final class Hotkey {
                               MemoryLayout<EventHotKeyID>.size,
                               nil,
                               &hotKeyID)
-            if let hotkey = Hotkey.registry[hotKeyID.id] {
-                let cb = hotkey.callback
+            if let cb = Hotkey.callbacks[hotKeyID.id] {
                 Task { @MainActor in cb() }
             }
             return noErr
